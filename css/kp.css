@@ -1,0 +1,178 @@
+:root {
+    --primary-gradient: linear-gradient(135deg, #ab70f4, #826df8);
+    --secondary-gradient: linear-gradient(135deg, #7b11fc, #2101d2);
+    --hover-gradient: linear-gradient(135deg, #c9a3f8, #a396f9);
+    --text-dark: #333;
+    --text-light: #fff;
+    --unread-badge: #ff4757;
+    --background: #e4e5e6;
+    --card-shadow: 0 8px 20px rgba(123, 92, 176, 0.15);
+}
+
+body {
+    background-color: var(--background);
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--text-dark);
+}
+
+.keepers-container {
+    max-width: 800px;
+    margin: 80px auto 40px;
+    margin-top: 0px;
+    padding: 20px;
+}
+
+.keepers-container h1 {
+    font-family: 'Pacifico', cursive;
+    text-align: center;
+    margin-bottom: 30px;
+    color: black;
+    font-size: 2.5rem;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+    text-decoration: none;
+}
+
+.keeper-row {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 16px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.keeper-row:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(123, 92, 176, 0.2);
+    background: var(--hover-gradient);
+    color: var(--text-light);
+}
+
+.keeper-row:hover .keeper-name,
+.keeper-row:hover .keeper-lastmsg {
+    color: var(--text-light);
+}
+
+.keeper-pic {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-right: 15px;
+}
+
+.keeper-info {
+    flex: 1;
+}
+
+.keeper-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    color: var(--text-dark);
+}
+
+.keeper-lastmsg {
+    font-size: 0.9rem;
+    color: #666;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 500px;
+}
+
+.keeper-unread {
+    background-color: var(--unread-badge);
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-left: 10px;
+    flex-shrink: 0;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #888;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: #c9a3f8;
+}
+
+.empty-state p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.start-chat-btn {
+    background: var(--secondary-gradient);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.start-chat-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(91, 63, 249, 0.4);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .keepers-container {
+        margin: 70px auto 30px;
+        padding: 15px;
+    }
+    
+    .keeper-row {
+        padding: 12px 15px;
+    }
+    
+    .keeper-pic {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .keeper-name {
+        font-size: 1rem;
+    }
+    
+    .keeper-lastmsg {
+        font-size: 0.85rem;
+        max-width: 200px;
+    }
+}
+
+/* Animation for new messages */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.keeper-row.new-message {
+    animation: pulse 1s ease;
+}
